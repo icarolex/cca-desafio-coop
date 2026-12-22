@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: cca-desafio-coop
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
