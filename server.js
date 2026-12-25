@@ -58,7 +58,7 @@ const codigosReset = new Map(); // chave -> {hash, expira, tentativas}
 // ambiente, o login inicial (e-mail + CPF) continua funcionando e a
 // troca/recuperação respondem que ainda não estão ativadas.
 const SCRIPT_URL = process.env.APPS_SCRIPT_URL || "";
-const SCRIPT_SEGREDO = process.env.APPS_SCRIPT_SEGREDO || "";
+const SCRIPT_SEGREDO = process.env.APPS_SCRIPT_SEGREDO || process.env.SEGREDO || "";
 const cacheOverrides = new Map(); // chave -> {valor, quando}
 
 function chaveDoEmail(email) {
