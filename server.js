@@ -49,6 +49,13 @@ const ALUNOS = [
   "salt": "354a1ba39b22fb5f87cb8b05d8ab8d81",
   "hash": "0a34bcfe02e667087ada78730a6d54cc6748ecc93038d49cc1eed9360269d3bb986c5bb0a94eb3e4bfebcb73b3c8f6deea7130b97b72a2b0ff1b16e94844f4cf",
   "turma": "CFSD PM"
+ },
+ {
+  "chave": "6c43d38937c7de20c2054bfdbed3537b7af3a07b774dc1817eb095892280f9d5",
+  "salt": "1aa9429311dd64544d06c5bf9750bd02",
+  "hash": "c5a041ebbd3b6c918c3bc0df5bfbf290d5b48fdffd9ac90c8bda95487b3de800c168a5b81ab459e0c202e4f03c74332e7eae385d152835598981e267df9d9f92",
+  "turma": "CFSD PM",
+  "nome": "CCA"
  }
 ];
 const tentativas = new Map(); // ip -> [timestamps]
@@ -202,7 +209,7 @@ const server = http.createServer((req, res) => {
           const aluno = await conferirLogin(dados.email, dados.senha);
           if (!aluno) { responder(401, { ok: false, erro: "E-mail ou senha não confere. Confira e tente de novo." }); return; }
           const prefixo = String(dados.email).trim().toLowerCase().split("@")[0].replace(/[^a-z]/g, " ");
-          const nome = (prefixo.trim().split(/\s+/)[0] || "aluno");
+          const nome = aluno.nome || (prefixo.trim().split(/\s+/)[0] || "aluno");
           responder(200, { ok: true, nome: nome.charAt(0).toUpperCase() + nome.slice(1), turma: aluno.turma, token: SCRIPT_SEGREDO ? fazerToken(aluno) : null });
           return;
         }
